@@ -114,7 +114,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .group-count { color: #a299a3; font-size: 11px; }
 .group-rule { height: 1px; flex: 1; margin-left: 6px; background: linear-gradient(90deg, var(--line), transparent); }
 .group-description { margin: 0 3px 17px; color: #aaa1ab; font-size: 12px; }
-.feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
 .feature-card {
   min-width: 0; border: 1px solid rgba(255, 255, 255, .11); border-radius: 26px;
   background: var(--glass); box-shadow: var(--glass-shadow);
@@ -123,6 +123,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 }
 .feature-card > summary { display: grid; grid-template-columns: 44px minmax(0, 1fr) 26px; gap: 16px; padding: 24px; list-style: none; cursor: pointer; border-radius: inherit; }
 .feature-card > summary::-webkit-details-marker { display: none; }
+/* Closed tiles fill their row and keep the status badge on a shared baseline. */
+.feature-card:not([open]) > summary { height: 100%; }
+.feature-card > summary > span:nth-of-type(2) { display: flex; flex-direction: column; min-width: 0; }
 .feature-icon {
   display: grid; place-items: center; width: 44px; height: 44px;
   border: 1px solid rgba(255, 255, 255, .14); border-radius: 14px;
@@ -139,9 +142,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .feature-icon.redstone { background: linear-gradient(140deg, #6a393955, #3e282830); }
 .feature-kicker { display: block; color: #b7a9a2; font-size: 9px; font-weight: 500; line-height: 1.6; letter-spacing: 1.35px; margin: 0 0 5px; }
 .feature-title { display: block; margin-bottom: 7px; color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -.35px; line-height: 1.4; }
-.feature-description { display: block; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.feature-description { display: block; min-height: 3.3em; margin-bottom: 13px; color: var(--muted); font-size: 13px; line-height: 1.65; }
 .feature-toggle { display: grid; place-items: center; align-self: start; width: 26px; height: 26px; margin-top: 3px; border: 1px solid var(--line); border-radius: 50%; color: #d8c2b3; background: rgba(255, 255, 255, .035); font-size: 20px; line-height: 1; font-weight: 300; transition: transform .18s; }
-.feature-status { display: inline-flex; align-items: center; gap: 5px; width: max-content; max-width: 100%; padding: 3px 8px; margin-top: 13px; border: 1px solid; border-radius: 20px; font-size: 10px; font-weight: 500; line-height: 1.5; }
+.feature-status { display: inline-flex; align-items: center; gap: 5px; width: max-content; max-width: 100%; padding: 3px 8px; margin-top: auto; align-self: flex-start; border: 1px solid; border-radius: 20px; font-size: 10px; font-weight: 500; line-height: 1.5; }
 .feature-status svg { width: 12px; height: 12px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .status-enabled { color: #b5d9c4; background: rgba(67, 111, 86, .12); border-color: rgba(153, 207, 178, .17); }
 .status-disabled { color: #e6b78f; background: rgba(145, 98, 56, .13); border-color: rgba(229, 176, 133, .22); }
